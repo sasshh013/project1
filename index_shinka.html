@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Шинка — шиномонтаж и обслуживание легковых и грузовых автомобилей. Предварительная запись онлайн.">
+  <title>Шинка — автомобильный сервис</title>
+  <style>
+    :root {
+      --bg: #101214;
+      --panel: #191c20;
+      --panel-light: #22262b;
+      --text: #f5f6f7;
+      --muted: #a7adb5;
+      --accent: #ff5638;
+      --accent-dark: #d9432a;
+      --line: rgba(255,255,255,.1);
+      --radius: 18px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 92px 0; }
+    .section-head { max-width: 720px; margin-bottom: 36px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--accent); text-transform: uppercase; letter-spacing: .13em;
+      font-size: .78rem; font-weight: 800; margin-bottom: 13px;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.7rem); line-height: .98; letter-spacing: -.055em; margin-bottom: 22px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; letter-spacing: -.04em; margin-bottom: 16px; }
+    h3 { font-size: 1.18rem; line-height: 1.25; margin-bottom: 10px; }
+    .lead { color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.18rem); max-width: 620px; }
+    .muted { color: var(--muted); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 50px; padding: 13px 22px; border: 1px solid transparent;
+      border-radius: 9px; background: var(--accent); color: #fff; font-weight: 800;
+      cursor: pointer; transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border-color: rgba(255,255,255,.25); }
+    .btn-outline:hover { background: rgba(255,255,255,.08); border-color: #fff; }
+    .btn-small { min-height: 42px; padding: 9px 16px; font-size: .9rem; }
+    .site-header {
+      position: sticky; top: 0; z-index: 1000; background: rgba(16,18,20,.88);
+      backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 900; font-size: 1.45rem; letter-spacing: -.04em; }
+    .logo-mark {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+      background: var(--accent); color: white; font-size: 1.2rem; transform: skew(-7deg);
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #d5d8dc; font-size: .92rem; }
+    .nav-links a:not(.btn):hover { color: var(--accent); }
+    .nav-toggle { display: none; border: 0; background: none; color: white; font-size: 1.7rem; cursor: pointer; }
+    .hero { position: relative; min-height: 680px; display: flex; align-items: center; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(16,18,20,.98) 0%, rgba(16,18,20,.83) 45%, rgba(16,18,20,.25) 100%),
+        linear-gradient(0deg, var(--bg) 0%, transparent 28%),
+        url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=2000&q=85") center 55%/cover;
+      opacity: .9;
+    }
+    .hero-content { position: relative; z-index: 1; padding: 92px 0 115px; max-width: 760px; }
+    .hero h1 span { color: var(--accent); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 35px; margin-top: 58px; }
+    .stat strong { display: block; font-size: 1.7rem; line-height: 1; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+    .trust-strip { border-block: 1px solid var(--line); background: #141619; }
+    .trust-items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 23px 0; }
+    .trust-item { display: flex; align-items: center; gap: 12px; color: #dce0e4; font-weight: 700; font-size: .92rem; }
+    .trust-icon { color: var(--accent); font-size: 1.3rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 65px; align-items: center; }
+    .about-image { position: relative; min-height: 420px; border-radius: var(--radius); overflow: hidden; }
+    .about-image img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; }
+    .image-label { position: absolute; bottom: 20px; left: 20px; padding: 12px 16px; background: rgba(16,18,20,.88); border: 1px solid var(--line); border-radius: 10px; }
+    .check-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 14px; }
+    .check-list li { display: flex; gap: 12px; color: #d9dde1; }
+    .check-list li::before { content: "✓"; color: var(--accent); font-weight: 900; }
+    .services { background: #141619; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .service-card { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: transform .25s ease, border-color .25s ease; }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(255,86,56,.65); }
+    .service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+    .service-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: rgba(255,86,56,.13); color: var(--accent); font-size: 1.4rem; }
+    .price { color: var(--accent); font-weight: 900; white-space: nowrap; }
+    .service-card p { color: var(--muted); font-size: .93rem; min-height: 48px; }
+    .service-card a { color: #fff; font-size: .9rem; font-weight: 800; }
+    .service-card a:hover { color: var(--accent); }
+    .price-note { color: var(--muted); font-size: .82rem; margin-top: 20px; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .benefit { padding: 24px 20px; border-left: 2px solid var(--accent); background: linear-gradient(90deg, rgba(255,86,56,.07), transparent); }
+    .benefit .service-icon { margin-bottom: 18px; }
+    .benefit p { color: var(--muted); font-size: .92rem; margin-bottom: 0; }
+    .booking { background: #141619; }
+    .booking-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr); gap: 24px; align-items: start; }
+    .booking-form, .booking-info { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #e6e8eb; font-size: .88rem; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; min-height: 48px; padding: 12px 13px; color: var(--text);
+      background: #101214; border: 1px solid #343940; border-radius: 8px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,86,56,.12); }
+    textarea { min-height: 105px; resize: vertical; }
+    .form-submit { width: 100%; margin-top: 20px; }
+    .form-note { color: var(--muted); font-size: .8rem; margin: 12px 0 0; }
+    .booking-info { position: sticky; top: 100px; }
+    .booking-info .big-price { font-size: 2rem; font-weight: 900; color: var(--accent); margin: 12px 0; }
+    .info-box { padding: 16px; margin-top: 18px; border-radius: 10px; background: rgba(255,86,56,.09); border: 1px solid rgba(255,86,56,.25); color: #e7d5d1; font-size: .9rem; }
+    .info-box strong { display: block; color: white; margin-bottom: 5px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review { padding: 25px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    .stars { color: #ffb84d; letter-spacing: .12em; margin-bottom: 12px; }
+    .review p { color: #d1d5da; font-size: .95rem; }
+    .reviewer { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    .avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--panel-light); color: var(--accent); font-weight: 900; }
+    .reviewer strong { display: block; font-size: .9rem; }
+    .reviewer small { color: var(--muted); }
+    .reviews-note { color: var(--muted); font-size: .82rem; margin-top: 18px; }
+    .contacts { background: #141619; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; }
+    .contact-card { padding: 30px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+    .contact-list { display: grid; gap: 19px; margin-top: 24px; }
+    .contact-row { display: flex; gap: 14px; align-items: flex-start; }
+    .contact-row .service-icon { flex: 0 0 42px; width: 42px; height: 42px; font-size: 1.1rem; }
+    .contact-row small { display: block; color: var(--muted); }
+    .contact-row strong { display: block; overflow-wrap: anywhere; }
+    .map-placeholder {
+      min-height: 360px; display: grid; place-items: center; text-align: center; padding: 30px;
+      background: linear-gradient(135deg, #24282d, #171a1d); border-radius: var(--radius); border: 1px solid var(--line);
+    }
+    .map-placeholder .service-icon { margin: 0 auto 15px; width: 58px; height: 58px; font-size: 1.7rem; }
+    .map-placeholder p { color: var(--muted); max-width: 330px; }
+    footer { padding: 35px 0; background: #0b0d0f; border-top: 1px solid var(--line); }
+    .footer-wrap { display: flex; justify-content: space-between; align-items: center; gap: 25px; flex-wrap: wrap; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: .88rem; }
+    .footer-links a:hover { color: var(--accent); }
+    .copyright { color: #777e86; font-size: .8rem; margin: 10px 0 0; }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 2000; max-width: 360px;
+      padding: 17px 20px; background: #252a2f; border: 1px solid var(--accent);
+      border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      opacity: 0; transform: translateY(15px); pointer-events: none; transition: .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 980px) {
+      .nav-links { gap: 15px; }
+      .nav-links .btn { display: none; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 35px; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .booking-info { position: static; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(var(--max), calc(100% - 30px)); }
+      .section { padding: 68px 0; }
+      .nav-wrap { min-height: 68px; }
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: fixed; inset: 68px 0 auto; display: none; flex-direction: column; align-items: stretch;
+        gap: 0; padding: 15px; background: #111315; border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a:not(.btn) { padding: 13px 10px; }
+      .nav-links .btn { display: inline-flex; margin-top: 10px; }
+      .hero { min-height: 620px; }
+      .hero::before {
+        background: linear-gradient(90deg, rgba(16,18,20,.96), rgba(16,18,20,.62)),
+          linear-gradient(0deg, var(--bg), transparent 40%),
+          url("https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1100&q=80") center/cover;
+      }
+      .hero-content { padding: 75px 0 95px; }
+      .hero-stats { gap: 22px; margin-top: 42px; }
+      .trust-items { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-image, .about-image img { min-height: 300px; }
+      .service-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .service-card p { min-height: 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .booking-form, .booking-info, .contact-card { padding: 22px; }
+      .map-placeholder { min-height: 280px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="#home" aria-label="Шинка — на главную"><span class="logo-mark">Ш</span><span>Шинка</span></a>
+      <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#about">О сервисе</a>
+        <a href="#services">Услуги</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+        <a class="btn btn-small" href="#booking">Записаться <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <span class="eyebrow">Автомобильный сервис</span>
+        <h1>Ваш путь.<br>Наша <span>забота.</span></h1>
+        <p class="lead">Шиномонтаж и обслуживание автомобилей без лишней суеты. Работаем с легковыми и грузовыми автомобилями.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#booking">Записаться на сервис <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-outline" href="#services">Посмотреть услуги</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>6+</strong><span>направлений услуг</span></div>
+          <div class="stat"><strong>24/7*</strong><span>запись онлайн</span></div>
+          <div class="stat"><strong>2 типа</strong><span>легковые и грузовые</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-items">
+        <div class="trust-item"><span class="trust-icon">✓</span> Опытные мастера</div>
+        <div class="trust-item"><span class="trust-icon">◈</span> Современное оборудование</div>
+        <div class="trust-item"><span class="trust-icon">◷</span> Запись без ожидания</div>
+        <div class="trust-item"><span class="trust-icon">↗</span> Для разных авто</div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7e9b7?auto=format&fit=crop&w=1200&q=85" alt="Автомобиль в мастерской" loading="lazy">
+          <div class="image-label"><strong>Шинка</strong><br><span class="muted">Сервис, которому доверяют</span></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">О компании</span>
+          <h2>Сервис, который ценит ваше время</h2>
+          <p class="lead">«Шинка» — автомобильный сервис для тех, кому важны безопасность, понятные условия и аккуратная работа.</p>
+          <p class="muted">Помогаем подготовить автомобиль к сезону, поддерживать колёса в исправном состоянии и решать типовые задачи обслуживания. Предварительная запись позволяет выбрать удобное время и сократить ожидание.</p>
+          <ul class="check-list">
+            <li>Обслуживание легковых и грузовых автомобилей</li>
+            <li>Понятная стоимость до начала работ</li>
+            <li>Внимание к деталям и состоянию автомобиля</li>
+            <li>Удобная предварительная запись</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Наши услуги</span>
+          <h2>Всё необходимое<br>в одном месте</h2>
+          <p class="lead">Выберите услугу, чтобы посмотреть ориентировочную стоимость и оставить заявку.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon">◉</span><span class="price">от 1 800 ₽</span></div>
+            <h3>Шиномонтаж</h3>
+            <p>Снятие и установка колёс, монтаж и демонтаж шин.</p>
+            <a href="#booking" data-service="Шиномонтаж">Записаться →</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon">⊙</span><span class="price">от 900 ₽</span></div>
+            <h3>Балансировка колёс</h3>
+            <p>Проверка и корректировка распределения массы колеса.</p>
+            <a href="#booking" data-service="Балансировка колёс">Записаться →</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon">⌁</span><span class="price">от 700 ₽</span></div>
+            <h3>Ремонт шин</h3>
+            <p>Диагностика повреждений и ремонт в подходящих случаях.</p>
+            <a href="#booking" data-service="Ремонт шин">Записаться →</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon">↻</span><span class="price">от 2 000 ₽</span></div>
+            <h3>Сезонная замена</h3>
+            <p>Переход на сезонный комплект шин с проверкой состояния.</p>
+            <a href="#booking" data-service="Сезонная замена шин">Записаться →</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon">▰</span><span class="price">от 2 500 ₽</span></div>
+            <h3>Легковые автомобили</h3>
+            <p>Базовые сервисные работы и проверка основных узлов.</p>
+            <a href="#booking" data-service="Обслуживание легкового автомобиля">Записаться →</a>
+          </article>
+          <article class="service-card reveal">
+            <div class="service-top"><span class="service-icon">▰</span><span class="price">от 5 000 ₽</span></div>
+            <h3>Грузовые автомобили</h3>
+            <p>Работы с колёсами и обслуживание грузового транспорта.</p>
+            <a href="#booking" data-service="Обслуживание грузового автомобиля">Записаться →</a>
+          </article>
+        </div>
+        <p class="price-note">* Цены демонстрационные. Итоговая стоимость зависит от автомобиля, размера колёс и объёма работ.</p>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Почему «Шинка»</span>
+          <h2>Надёжность в каждой детали</h2>
+          <p class="lead">Мы стремимся сделать обслуживание понятным, комфортным и предсказуемым.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit reveal"><span class="service-icon">⚙</span><h3>Профессиональные мастера</h3><p>Работу выполняют специалисты с практическим опытом.</p></article>
+          <article class="benefit reveal"><span class="service-icon">◈</span><h3>Качественное оборудование</h3><p>Используем подходящий инструмент для точной работы.</p></article>
+          <article class="benefit reveal"><span class="service-icon">◷</span><h3>Предварительная запись</h3><p>Выберите удобное время и спланируйте визит заранее.</p></article>
+          <article class="benefit reveal"><span class="service-icon">♡</span><h3>Индивидуальный подход</h3><p>Учитываем особенности автомобиля и ваши задачи.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Онлайн-запись</span>
+          <h2>Запланируйте визит</h2>
+          <p class="lead">Заполните форму. В демонстрационной версии заявка обрабатывается только в вашем браузере.</p>
+        </div>
+        <div class="booking-grid">
+          <form class="booking-form reveal" id="bookingForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="service">Услуга *</label>
+                <select id="service" name="service" required>
+                  <option value="">Выберите услугу</option>
+                  <option>Шиномонтаж</option>
+                  <option>Балансировка колёс</option>
+                  <option>Ремонт шин</option>
+                  <option>Сезонная замена шин</option>
+                  <option>Обслуживание легкового автомобиля</option>
+                  <option>Обслуживание грузового автомобиля</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vehicle">Тип автомобиля *</label>
+                <select id="vehicle" name="vehicle" required>
+                  <option value="">Выберите тип</option>
+                  <option>Легковой автомобиль</option>
+                  <option>Такси</option>
+                  <option>Грузовой автомобиль</option>
+                  <option>Другое</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="date">Дата *</label>
+                <input type="date" id="date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="time">Время *</label>
+                <select id="time" name="time" required>
+                  <option value="">Выберите время</option>
+                  <option>09:00</option><option>10:00</option><option>11:00</option>
+                  <option>12:00</option><option>13:00</option><option>14:00</option>
+                  <option>15:00</option><option>16:00</option><option>17:00</option>
+                  <option>18:00</option><option>19:00</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="name">Ваше имя *</label>
+                <input type="text" id="name" name="name" placeholder="Например, Алексей" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Номер телефона *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+              </div>
+              <div class="field full">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" name="comment" placeholder="Марка автомобиля, размер колёс или дополнительные пожелания"></textarea>
+              </div>
+            </div>
+            <button class="btn form-submit" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+            <p class="form-note">Нажимая кнопку, вы подтверждаете, что введённые данные используются только для демонстрации формы.</p>
+          </form>
+          <aside class="booking-info reveal">
+            <span class="eyebrow">Подтверждение записи</span>
+            <h3>Удобно и прозрачно</h3>
+            <p class="muted">После отправки заявки администратор сервиса обычно связывается с клиентом для подтверждения времени и стоимости.</p>
+            <div class="big-price">Предоплата*</div>
+            <p class="muted">Для подтверждения записи может быть предусмотрена предоплата. Её размер и условия согласовываются заранее.</p>
+            <div class="info-box">
+              <strong>Демонстрационный интерфейс</strong>
+              Реальная запись и банковская оплата не подключены. Форма не отправляет данные на сервер и не списывает деньги.
+            </div>
+            <p class="form-note">* Условия предоплаты являются примером и должны быть заменены на реальные правила сервиса.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Отзывы</span>
+          <h2>Нам важно ваше мнение</h2>
+          <p class="lead">Примеры оформления отзывов для макета сайта.</p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review reveal"><div class="stars" aria-label="5 из 5">★★★★★</div><p>«Удобно записаться заранее, а по приезде не пришлось долго ждать. В макете такой отзыв показывает ожидаемый клиентский опыт».</p><div class="reviewer"><span class="avatar">А</span><div><strong>Александр</strong><small>Демонстрационный отзыв</small></div></div></article>
+          <article class="review reveal"><div class="stars" aria-label="5 из 5">★★★★★</div><p>«Понравилось, что объяснили, какие работы нужны и сколько они будут стоить. Всё понятно без лишних слов».</p><div class="reviewer"><span class="avatar">М</span><div><strong>Мария</strong><small>Демонстрационный отзыв</small></div></div></article>
+          <article class="review reveal"><div class="stars" aria-label="5 из 5">★★★★★</div><p>«Планирую обслуживание заранее, поэтому онлайн-запись была бы особенно полезна для рабочих поездок».</p><div class="reviewer"><span class="avatar">И</span><div><strong>Игорь</strong><small>Демонстрационный отзыв</small></div></div></article>
+        </div>
+        <p class="reviews-note">Отзывы выше вымышлены и приведены исключительно для демонстрации дизайна. Замените их реальными отзывами с разрешения авторов.</p>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Контакты</span>
+          <h2>Будем рады видеть вас</h2>
+          <p class="lead">Замените демонстрационные данные на актуальную информацию вашего сервиса.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3>Свяжитесь с нами</h3>
+            <div class="contact-list">
+              <div class="contact-row"><span class="service-icon">⌖</span><div><small>Адрес</small><strong>г. Санкт-Петербург, [укажите адрес]</strong></div></div>
+              <div class="contact-row"><span class="service-icon">☎</span><div><small>Телефон</small><strong><a href="tel:+78000000000">+7 (800) 000-00-00</a></strong></div></div>
+              <div class="contact-row"><span class="service-icon">✉</span><div><small>Электронная почта</small><strong><a href="mailto:info@shinka.example">info@shinka.example</a></strong></div></div>
+              <div class="contact-row"><span class="service-icon">◷</span><div><small>График работы</small><strong>Ежедневно: 09:00–21:00</strong></div></div>
+              <div class="contact-row"><span class="service-icon">◎</span><div><small>Социальные сети</small><strong><a href="#" aria-label="Социальная сеть, ссылка-заглушка">ВКонтакте</a> · <a href="#" aria-label="Telegram, ссылка-заглушка">Telegram</a></strong></div></div>
+            </div>
+          </div>
+          <div class="map-placeholder reveal">
+            <div><span class="service-icon">⌖</span><h3>Как нас найти</h3><p>Здесь можно разместить карту или ссылку на маршрут после указания реального адреса сервиса.</p><a class="btn btn-outline btn-small" href="#booking">Записаться на визит</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <a class="logo" href="#home"><span class="logo-mark">Ш</span><span>Шинка</span></a>
+        <p class="copyright">© <span id="year"></span> «Шинка». Демонстрационный сайт.</p>
+      </div>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="#about">О сервисе</a><a href="#services">Услуги</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Устанавливаем текущую дату в подвале и запрещаем выбор прошедших дат.
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+      .toISOString().split("T")[0];
+    dateInput.min = localToday;
+
+    // Мобильная навигация.
+    const menuButton = document.querySelector(".nav-toggle");
+    const nav = document.querySelector(".nav-links");
+    function closeMenu() {
+      nav.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Открыть меню");
+      menuButton.textContent = "☰";
+    }
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+
+    // Подставляем выбранную услугу в форму записи.
+    document.querySelectorAll("[data-service]").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("service").value = link.dataset.service;
+      });
+    });
+
+    // Демонстрационная обработка формы без сервера.
+    const form = document.getElementById("bookingForm");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 5000);
+    }
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      const customer = data.get("name").trim();
+      const chosenService = data.get("service");
+      const chosenDate = data.get("date");
+      const chosenTime = data.get("time");
+      showToast(`Спасибо, ${customer}! Заявка «${chosenService}» на ${chosenDate} в ${chosenTime} показана в демо-режиме. Она не отправлена в сервис.`);
+      form.reset();
+      dateInput.min = localToday;
+    });
+
+    // Плавное появление блоков при прокрутке.
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
